@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3cf46">
+  <link rel="icon" href="data:,">
+  <title>CrestLingo — Luganda, in real life</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #4bbd62;
+      --green-dark: #299743;
+      --green-soft: #e8f7eb;
+      --ink: #20302b;
+      --muted: #829089;
+      --line: #e8ede8;
+      --paper: #fff;
+      --wash: #f7faf6;
+      --yellow: #f4bd38;
+      --red: #f16d69;
+      --blue: #5daee7;
+      --shadow: 0 12px 32px rgba(32, 48, 43, .06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--wash);
+      color: var(--ink);
+      font: 15px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input, select { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #9bd9a7; outline-offset: 2px; }
+    .app { display: grid; grid-template-columns: 248px minmax(0, 1fr); max-width: 1540px; min-height: 100vh; margin: auto; }
+    .sidebar { position: sticky; top: 0; height: 100vh; padding: 27px 18px 20px; background: var(--paper); border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 9px 28px; }
+    .brand-mark { width: 43px; height: 43px; border-radius: 15px; background: linear-gradient(145deg, #f8c94e 0 32%, #e96d5d 33% 58%, #27352f 59%); display: grid; place-items: center; color: white; font-size: 24px; box-shadow: 0 5px 12px #242b291f; }
+    .brand-name { font-weight: 900; font-size: 20px; letter-spacing: -.7px; color: var(--green-dark); }
+    .brand-url { display: block; color: #b3872a; font-weight: 800; font-size: 9px; letter-spacing: 1.2px; text-transform: uppercase; margin-top: -3px; }
+    .nav-label { color: #a4aea8; font-weight: 800; font-size: 10px; text-transform: uppercase; letter-spacing: 1.4px; padding: 8px 13px 10px; }
+    .nav { display: grid; gap: 5px; }
+    .nav button { width: 100%; border: 0; padding: 11px 13px; border-radius: 13px; background: transparent; color: #78857e; text-align: left; font-weight: 750; display: flex; align-items: center; gap: 12px; transition: .18s; }
+    .nav button:hover { background: var(--wash); color: var(--ink); }
+    .nav button.active { background: var(--green-soft); color: var(--green-dark); }
+    .nav-icon { width: 23px; text-align: center; font-size: 18px; }
+    .side-bottom { margin-top: auto; }
+    .upgrade { background: linear-gradient(135deg, #3fa95b, #70c77a); border-radius: 17px; padding: 15px; color: white; box-shadow: 0 8px 18px #3fa95b26; }
+    .upgrade-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 900; letter-spacing: 1px; }
+    .upgrade p { font-size: 12px; font-weight: 600; margin: 8px 0 12px; color: #f0fff2; }
+    .upgrade button { width: 100%; border: 0; border-radius: 10px; background: white; color: var(--green-dark); padding: 9px; font-size: 12px; font-weight: 850; }
+    .account { display: flex; gap: 10px; align-items: center; padding: 17px 7px 0; }
+    .avatar { width: 37px; height: 37px; border-radius: 13px; display: grid; place-items: center; background: #fce7d7; font-size: 20px; }
+    .account strong { display: block; font-size: 12px; }
+    .account small { color: var(--muted); font-size: 10px; font-weight: 650; }
+    .main { min-width: 0; padding: 0 34px 50px; }
+    .topbar { height: 83px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .course-select { background: transparent; border: 0; display: flex; align-items: center; gap: 10px; padding: 6px 9px; border-radius: 12px; text-align: left; }
+    .course-select:hover { background: white; }
+    .flag { font-size: 25px; }
+    .course-select strong { display: block; font-size: 13px; }
+    .course-select small { color: var(--muted); font-size: 10px; }
+    .stats { display: flex; align-items: center; gap: 21px; }
+    .stat { border: 0; background: transparent; display: flex; align-items: center; gap: 6px; font-weight: 900; padding: 6px 2px; }
+    .stat span { font-size: 18px; }
+    .stat.fire { color: #ec8b32; }
+    .stat.gems { color: #48a8d7; }
+    .stat.hearts { color: #ef6c74; }
+    .theme-toggle { border: 1px solid var(--line); background: white; border-radius: 11px; width: 37px; height: 37px; }
+    .content-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; max-width: 1230px; margin: 10px auto 0; }
+    .primary { min-width: 0; }
+    .welcome { margin: 0 0 18px; }
+    .eyebrow { color: var(--green-dark); font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 900; }
+    h1 { font-size: clamp(24px, 3vw, 31px); line-height: 1.15; letter-spacing: -1.2px; margin: 5px 0 5px; }
+    .welcome p { color: var(--muted); margin: 0; font-size: 13px; }
+    .unit-card { position: relative; overflow: hidden; min-height: 171px; border-radius: 22px; background: linear-gradient(115deg, #42aa59, #70c875); color: white; padding: 23px 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 10px 24px #47b85a24; }
+    .unit-card:after { content: ""; position: absolute; width: 240px; height: 240px; border: 1px solid #ffffff20; border-radius: 50%; right: 7%; top: -105px; box-shadow: 0 0 0 24px #ffffff0b, 0 0 0 48px #ffffff0b; }
+    .unit-info { position: relative; z-index: 1; }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .pill { font-size: 9px; font-weight: 900; letter-spacing: .55px; border-radius: 7px; background: #ffffff30; padding: 5px 8px; }
+    .unit-card h2 { font-size: 21px; margin: 0 0 5px; letter-spacing: -.5px; }
+    .unit-card p { margin: 0; font-size: 12px; opacity: .9; max-width: 425px; }
+    .guide-btn { position: relative; z-index: 1; flex: 0 0 auto; border: 1px solid #ffffff72; border-radius: 12px; background: #ffffff25; color: white; padding: 10px 13px; font-weight: 800; font-size: 11px; }
+    .progress-row { display: flex; justify-content: space-between; align-items: center; color: #708078; font-size: 11px; font-weight: 750; margin: 20px 2px 6px; }
+    .progress { height: 8px; border-radius: 99px; background: #e6ece6; overflow: hidden; }
+    .progress > span { display: block; height: 100%; background: var(--green); border-radius: inherit; transition: width .3s; }
+    .path-title { display: flex; justify-content: space-between; align-items: center; margin: 25px 0 9px; }
+    .path-title h3 { margin: 0; font-size: 15px; letter-spacing: -.2px; }
+    .path-title span { color: var(--muted); font-size: 10px; font-weight: 700; }
+    .path { position: relative; display: grid; justify-items: center; gap: 11px; padding: 8px 0 18px; }
+    .path:before { content: ""; position: absolute; top: 28px; bottom: 42px; left: 50%; border-left: 4px dashed #dfe9df; transform: translateX(-50%); }
+    .lesson-node { position: relative; z-index: 1; width: 100%; max-width: 380px; min-height: 72px; border: 1px solid var(--line); border-bottom: 4px solid #e6ece6; border-radius: 17px; background: white; display: flex; align-items: center; gap: 13px; padding: 11px 15px; text-align: left; transition: transform .18s, box-shadow .18s; }
+    .lesson-node:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .lesson-node:disabled { cursor: default; opacity: .6; }
+    .node-icon { width: 43px; height: 43px; border-radius: 15px; display: grid; place-items: center; font-size: 20px; background: var(--green-soft); }
+    .lesson-node:nth-child(2) { transform: translateX(36px); }
+    .lesson-node:nth-child(2):hover { transform: translate(36px, -2px); }
+    .lesson-node:nth-child(3) { transform: translateX(-35px); }
+    .lesson-node:nth-child(3):hover { transform: translate(-35px, -2px); }
+    .lesson-node:nth-child(4) { transform: translateX(35px); }
+    .lesson-node:nth-child(4):hover { transform: translate(35px, -2px); }
+    .lesson-node:nth-child(5) { transform: translateX(-25px); }
+    .node-copy { flex: 1; }
+    .node-copy strong { display: block; font-size: 12px; }
+    .node-copy small { color: var(--muted); font-size: 10px; }
+    .node-status { color: var(--green-dark); font-size: 10px; font-weight: 850; }
+    .side-panel { display: grid; align-content: start; gap: 14px; padding-top: 37px; }
+    .side-card { border: 1px solid var(--line); background: white; border-radius: 18px; padding: 17px; }
+    .card-heading { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 900; margin-bottom: 14px; }
+    .card-heading small { color: var(--muted); font-weight: 700; font-size: 10px; }
+    .goal-icon { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: #fff4d5; font-size: 18px; }
+    .goal-line { display: flex; gap: 10px; align-items: center; margin: 12px 0; }
+    .goal-line div:nth-child(2) { flex: 1; }
+    .goal-line strong { display: block; font-size: 11px; }
+    .goal-line small { color: var(--muted); font-size: 9px; }
+    .goal-value { color: #87938c; font-size: 10px; font-weight: 800; }
+    .goal-progress { height: 5px; background: #edf1ed; border-radius: 99px; margin-top: 6px; }
+    .goal-progress i { display: block; height: 100%; border-radius: inherit; background: var(--green); }
+    .streak-card { background: #fff7ec; border-color: #f6e5cb; display: flex; gap: 12px; align-items: center; }
+    .streak-fire { font-size: 28px; }
+    .streak-card strong { display: block; font-size: 12px; }
+    .streak-card p { color: #9b8872; margin: 3px 0 0; font-size: 10px; }
+    .word-card { background: #f1f8ff; border-color: #dfedfb; }
+    .word-card .card-heading { margin-bottom: 8px; color: #458bc0; }
+    .word { font-size: 21px; font-weight: 900; color: #367cae; }
+    .meaning { font-size: 11px; color: #748697; }
+    .speak { float: right; border: 0; background: white; border-radius: 10px; width: 34px; height: 34px; }
+    .tab-view { display: none; }
+    .tab-view.show { display: block; }
+    .page-title { margin: 7px 0 4px; font-size: 27px; letter-spacing: -1px; }
+    .page-subtitle { margin: 0 0 21px; color: var(--muted); font-size: 13px; }
+    .practice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .practice-card { border: 1px solid var(--line); border-bottom: 4px solid #e6ece6; background: white; border-radius: 17px; padding: 17px; min-height: 128px; text-align: left; transition: .18s; }
+    .practice-card:hover { transform: translateY(-2px); border-color: #b8dfbe; }
+    .practice-card .emoji { font-size: 22px; }
+    .practice-card strong { display: block; margin-top: 8px; font-size: 13px; }
+    .practice-card small { color: var(--muted); font-size: 10px; }
+    .dictionary { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-top: 18px; }
+    .dictionary-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .dictionary-head h3 { margin: 0; font-size: 14px; }
+    .dictionary input { width: min(230px, 54%); border: 1px solid var(--line); background: var(--wash); border-radius: 10px; padding: 9px 11px; font-size: 11px; }
+    .word-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .word-item { border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .word-item strong { display: block; font-size: 11px; }
+    .word-item small { color: var(--muted); font-size: 9px; }
+    .word-item button { background: transparent; border: 0; }
+    .league-banner { color: #523e13; border-radius: 20px; padding: 22px; background: linear-gradient(120deg, #f8d46e, #f0a641); }
+    .league-banner span { font-size: 9px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; background: #ffffff66; border-radius: 8px; padding: 6px 8px; }
+    .league-banner h2 { margin: 16px 0 5px; font-size: 24px; }
+    .league-banner p { margin: 0; font-size: 11px; }
+    .leaderboard { background: white; border: 1px solid var(--line); border-radius: 17px; overflow: hidden; margin-top: 15px; }
+    .leader-row { display: flex; align-items: center; gap: 12px; padding: 12px 15px; border-bottom: 1px solid #f0f3f0; }
+    .leader-row:last-child { border-bottom: 0; }
+    .rank { width: 23px; color: var(--muted); font-size: 11px; font-weight: 900; }
+    .leader-avatar { width: 34px; height: 34px; display: grid; place-items: center; background: #f2f5ef; border-radius: 12px; font-size: 17px; }
+    .leader-row strong { flex: 1; font-size: 11px; }
+    .leader-row small { color: var(--muted); font-size: 10px; }
+    .quest-banner { border-radius: 20px; background: linear-gradient(120deg, #2f9d67, #50b989); padding: 23px; color: white; }
+    .quest-banner h2 { margin: 13px 0 4px; font-size: 23px; }
+    .quest-banner p { font-size: 11px; margin: 0 0 16px; opacity: .9; }
+    .quest-banner button { border: 0; padding: 9px 12px; border-radius: 10px; background: white; color: #278454; font-size: 10px; font-weight: 850; }
+    .quest-row { display: flex; align-items: center; gap: 12px; background: white; border: 1px solid var(--line); border-radius: 15px; padding: 14px; margin-top: 10px; }
+    .quest-row .goal-icon { background: #f2f8f2; }
+    .quest-row strong { display: block; font-size: 11px; }
+    .quest-row small { color: var(--muted); font-size: 9px; }
+    .quest-row .progress { flex: 1; max-width: 100px; height: 6px; }
+    .profile-card { display: flex; align-items: center; gap: 16px; padding: 22px; border-radius: 18px; background: white; border: 1px solid var(--line); }
+    .profile-avatar { width: 65px; height: 65px; border-radius: 21px; display: grid; place-items: center; background: #fce7d7; font-size: 36px; }
+    .profile-card h2 { margin: 0; font-size: 18px; }
+    .profile-card p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+    .profile-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .profile-stat { border-radius: 15px; border: 1px solid var(--line); background: white; padding: 16px; }
+    .profile-stat strong { display: block; font-size: 20px; }
+    .profile-stat small { color: var(--muted); font-size: 9px; }
+    .mobile-nav { display: none; }
+    .toast { position: fixed; left: 50%; bottom: 24px; z-index: 20; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: #20302b; color: white; padding: 11px 16px; border-radius: 12px; font-weight: 750; font-size: 12px; box-shadow: var(--shadow); transition: .2s; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    dialog { width: min(440px, calc(100% - 28px)); border: 0; border-radius: 22px; padding: 0; box-shadow: 0 24px 80px #17231d40; color: var(--ink); }
+    dialog::backdrop { background: #17231d88; backdrop-filter: blur(3px); }
+    .modal { padding: 23px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; }
+    .modal-head small { color: var(--green-dark); font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+    .close-modal { border: 0; background: #f1f5f1; width: 32px; height: 32px; border-radius: 10px; font-size: 16px; }
+    .quiz-progress { height: 7px; background: #edf1ed; border-radius: 99px; margin: 17px 0 24px; overflow: hidden; }
+    .quiz-progress span { height: 100%; display: block; background: var(--green); transition: width .2s; }
+    .modal h2 { font-size: 21px; line-height: 1.3; margin: 0 0 7px; letter-spacing: -.5px; }
+    .modal .hint { margin: 0 0 17px; color: var(--muted); font-size: 12px; }
+    .answers { display: grid; gap: 9px; }
+    .answer { border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 12px; background: white; padding: 12px; text-align: left; font-weight: 750; font-size: 12px; }
+    .answer.selected { background: #f2faf3; border-color: var(--green); color: var(--green-dark); }
+    .answer.correct { background: #e5f7e9; border-color: var(--green); }
+    .answer.wrong { background: #fff0ef; border-color: var(--red); }
+    .modal-footer { margin-top: 19px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .feedback { font-size: 11px; font-weight: 800; }
+    .primary-btn { border: 0; border-radius: 12px; background: var(--green); color: white; padding: 11px 18px; font-weight: 850; font-size: 12px; }
+    .primary-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .course-options { display: grid; gap: 9px; margin-top: 18px; }
+    .course-option { border: 1px solid var(--line); background: white; padding: 12px; border-radius: 12px; text-align: left; font-weight: 800; }
+    .course-option small { display: block; color: var(--muted); font-size: 10px; font-weight: 600; }
+    body.dark { color-scheme: dark; --ink: #e7eee8; --muted: #9aa8a0; --line: #304139; --paper: #1d2b24; --wash: #142019; --green-soft: #203b29; --shadow: 0 12px 32px #0003; }
+    body.dark .lesson-node, body.dark .side-card, body.dark .practice-card, body.dark .dictionary, body.dark .leaderboard, body.dark .quest-row, body.dark .profile-card, body.dark .profile-stat, body.dark .answer, body.dark .course-option { background: #1d2b24; }
+    body.dark .theme-toggle, body.dark .speak { background: #27382f; color: white; }
+    body.dark .progress { background: #33423a; }
+    body.dark .path:before { border-color: #3a4b40; }
+    body.dark .word-card { background: #1c3040; border-color: #2e4657; }
+    body.dark .streak-card { background: #362d20; border-color: #57432c; }
+    body.dark dialog { background: #1d2b24; color: var(--ink); }
+    body.dark .close-modal { background: #304139; color: white; }
+    /* A clean, confident look for teen learners. */
+    :root {
+      --green: #36734b;
+      --green-dark: #245537;
+      --green-soft: #eaf1e4;
+      --wash: #f7f6ee;
+      --line: #e7e5d9;
+      --yellow: #f3cf46;
+      --red: #cf6257;
+      --blue: #4b8fa8;
+    }
+    body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 15px; }
+    .sidebar, .side-card, .lesson-node, .practice-card, .dictionary, .leaderboard, .quest-row, .profile-card, .profile-stat { box-shadow: 0 5px 16px rgba(48, 57, 34, .045); }
+    .nav button { min-height: 44px; border-radius: 13px; font-size: 13px; }
+    .nav button.active { background: #fff6cf; color: #4e632b; }
+    .brand-mark { border-radius: 14px; background: var(--yellow); }
+    .brand-mark svg { display: block; width: 37px; height: 37px; }
+    .brand-name { color: var(--green-dark); }
+    .welcome h1 { color: #314b37; }
+    .welcome p, .page-subtitle { font-size: 13px; }
+    .unit-card { border-radius: 22px; background: linear-gradient(115deg, #285a3b, #46794d); }
+    .unit-card:before { content: none; }
+    .unit-mascot { position: absolute; z-index: 0; right: 10%; top: 20px; width: 112px; height: 125px; opacity: .92; }
+    .unit-card:after { right: 7%; }
+    .pill { font-size: 9px; border-radius: 999px; padding: 6px 10px; }
+    .unit-card .pill:first-child { color: #344525; background: var(--yellow); }
+    .guide-btn, .primary-btn, .quest-banner button, .upgrade button { min-height: 42px; border-radius: 12px; }
+    .guide-btn { background: var(--yellow); border-color: var(--yellow); color: #263b2b; }
+    .path:before { border-left-color: #dce4d8; }
+    .lesson-node { min-height: 74px; border-radius: 16px; border-bottom-color: #e8e8dd; }
+    .node-icon { width: 46px; height: 46px; border-radius: 14px; }
+    .lesson-node:nth-child(2) .node-icon { background: #fff0cf !important; }
+    .lesson-node:nth-child(3) .node-icon { background: #e9e3ff !important; }
+    .lesson-node:nth-child(4) .node-icon { background: #ffebea !important; }
+    .lesson-node:nth-child(5) .node-icon { background: #e1f4ff !important; }
+    .node-copy strong, .practice-card strong { font-size: 13px; }
+    .node-copy small, .practice-card small { font-size: 11px; }
+    .practice-card, .side-card, .dictionary, .leaderboard, .quest-row, .profile-card, .profile-stat { border-radius: 16px; }
+    .mobile-nav button { font-size: 9px; }
+    .toast { border-radius: 13px; }
+    .ai-tools { display: grid; gap: 14px; margin: 18px 0; }
+    .ai-tool { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: var(--shadow); }
+    .ai-tool h2 { margin: 0 0 5px; font-size: 17px; }
+    .ai-tool > p { margin: 0 0 13px; color: var(--muted); font-size: 12px; }
+    .ai-tool label { display: block; font-size: 11px; font-weight: 750; margin: 9px 0 5px; }
+    .ai-tool input[type="file"], .ai-tool textarea, .ai-tool select { width: 100%; padding: 10px; color: var(--ink); background: var(--wash); border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 12px; }
+    .ai-tool textarea { min-height: 68px; resize: vertical; }
+    .ai-tool .primary-btn { margin-top: 10px; }
+    .ai-tool button:disabled { opacity: .48; cursor: not-allowed; }
+    .consent-row { display: flex !important; align-items: flex-start; gap: 8px; margin-top: 12px !important; font-size: 10px !important; font-weight: 600 !important; line-height: 1.4; }
+    .consent-row input { margin-top: 2px; accent-color: var(--green); }
+    .service-status, .tool-result { padding: 10px 12px; margin-top: 10px; border-radius: 10px; background: #f2f2eb; font-size: 11px; line-height: 1.45; }
+    .service-status.ready { color: var(--green-dark); background: #edf4e8; }
+    .service-status.unavailable, .tool-result.error { color: #8e3b30; background: #faece8; }
+    .tool-result strong { display: block; margin-bottom: 4px; font-size: 14px; }
+    .photo-preview { width: 100%; max-height: 230px; object-fit: contain; margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; background: #f0efe7; }
+    .direction-control { display: flex; flex-wrap: wrap; gap: 8px; }
+    .direction-control label { flex: 1; min-width: 140px; margin: 0; }
+    .direction-control select { min-height: 40px; }
+    .hold-button { width: 100%; min-height: 60px; margin-top: 12px; border: 0; border-radius: 14px; background: var(--green-dark); color: white; font-weight: 800; touch-action: none; user-select: none; }
+    .hold-button.recording { background: #9c3d32; }
+    .tool-result .transcript { color: var(--muted); font-size: 11px; }
+    .call-note { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 15px; padding: 14px 16px; border: 1px solid #d5e8fb; border-radius: 18px; background: #eef7ff; color: #355a79; font-size: 13px; font-weight: 700; }
+    .call-note span { font-size: 21px; }
+    .call-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .call-card { border: 1px solid var(--line); border-radius: 22px; background: var(--paper); padding: 20px; box-shadow: var(--shadow); }
+    .call-card h2, .call-stage h2 { margin: 0 0 5px; font-size: 18px; }
+    .call-card p { color: var(--muted); font-size: 12px; margin: 0 0 15px; }
+    .call-label { display: block; font-size: 12px; font-weight: 850; margin: 13px 0 6px; }
+    .call-code { width: 100%; padding: 12px 13px; border-radius: 12px; border: 2px solid var(--line); background: var(--wash); color: var(--ink); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+    .call-card .primary-btn { margin-top: 12px; width: 100%; }
+    .call-hint { color: var(--muted); font-size: 10px; margin-top: 11px; }
+    .call-rules { display: grid; gap: 12px; padding: 0; margin: 14px 0 0; list-style: none; }
+    .call-rules li { display: flex; align-items: flex-start; gap: 9px; font-size: 12px; font-weight: 700; }
+    .call-stage { margin-top: 15px; padding: 18px; border-radius: 22px; border: 1px solid var(--line); background: var(--paper); box-shadow: var(--shadow); }
+    .call-stage[hidden] { display: none; }
+    .call-stage-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .call-room-label { font-size: 11px; color: var(--muted); font-weight: 750; }
+    .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .video-tile { position: relative; overflow: hidden; min-height: 225px; aspect-ratio: 16 / 10; border-radius: 18px; background: #24352f; }
+    .video-tile video { display: block; width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
+    .video-tile.local video { transform: scaleX(-1); }
+    .video-overlay { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 18px; text-align: center; color: white; background: linear-gradient(145deg,#8fc8e7,#b1a6e3); }
+    .video-overlay .big-emoji { font-size: 43px; }
+    .video-overlay strong { font-size: 13px; }
+    .video-overlay small { font-size: 10px; opacity: .9; max-width: 230px; }
+    .video-tile.local .video-overlay { background: linear-gradient(145deg,#f6bd6d,#ee928b); }
+    .video-tile.local.has-video .video-overlay, .video-tile.remote.has-video .video-overlay { display: none; }
+    .video-tag { position: absolute; z-index: 1; bottom: 9px; left: 9px; padding: 5px 8px; border-radius: 8px; background: #122019bd; color: white; font-size: 10px; font-weight: 800; }
+    .call-status { margin-top: 12px; padding: 11px 13px; background: #fff7e2; color: #775c20; border-radius: 12px; font-size: 11px; font-weight: 750; }
+    .call-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+    .call-controls button { border: 1px solid var(--line); border-radius: 13px; background: var(--wash); padding: 10px 13px; font-size: 11px; font-weight: 850; }
+    .call-controls .end-call { background: #ff7778; color: white; border-color: #e85e63; }
+    @media (max-width: 500px) {
+      .unit-mascot { right: 2%; top: 38px; width: 66px; height: 76px; }
+      .unit-card p { max-width: 210px; }
+      .call-layout, .video-grid { grid-template-columns: 1fr; }
+      .video-tile { min-height: 195px; }
+      .call-stage { padding: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+    @media (max-width: 1050px) {
+      .app { grid-template-columns: 215px minmax(0, 1fr); }
+      .main { padding: 0 23px 45px; }
+      .content-grid { grid-template-columns: minmax(0, 1fr) 225px; gap: 18px; }
+      .stats { gap: 13px; }
+    }
+    @media (max-width: 800px) {
+      .app { display: block; }
+      .sidebar { display: none; }
+      .main { padding: 0 17px 95px; }
+      .topbar { height: 68px; }
+      .content-grid { display: block; margin-top: 9px; }
+      .side-panel { display: none; }
+      .mobile-nav { position: fixed; z-index: 10; bottom: 0; left: 0; right: 0; padding: 8px max(10px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); background: #ffffffed; backdrop-filter: blur(12px); border-top: 1px solid var(--line); display: flex; justify-content: space-around; }
+      body.dark .mobile-nav { background: #1d2b24ed; }
+      .mobile-nav button { border: 0; background: transparent; display: grid; justify-items: center; gap: 2px; color: var(--muted); font-size: 9px; font-weight: 800; padding: 3px 8px; }
+      .mobile-nav button.active { color: var(--green-dark); }
+      .mobile-nav span { font-size: 18px; }
+      .theme-toggle { width: 34px; height: 34px; }
+    }
+    @media (max-width: 500px) {
+      .main { padding-left: 13px; padding-right: 13px; }
+      .course-select { gap: 6px; }
+      .course-select small { display: none; }
+      .stats { gap: 8px; }
+      .stat { gap: 3px; font-size: 12px; }
+      .stat span { font-size: 15px; }
+      .stats .hearts { display: none; }
+      .welcome { margin-bottom: 15px; }
+      .unit-card { padding: 18px; min-height: 162px; }
+      .unit-card h2 { font-size: 18px; }
+      .unit-card p { font-size: 11px; max-width: 260px; }
+      .guide-btn { padding: 8px; font-size: 0; }
+      .guide-btn:before { content: "📖"; font-size: 16px; }
+      .lesson-node { max-width: 320px; min-height: 68px; }
+      .lesson-node:nth-child(2), .lesson-node:nth-child(4) { transform: translateX(21px); }
+      .lesson-node:nth-child(2):hover, .lesson-node:nth-child(4):hover { transform: translate(21px, -2px); }
+      .lesson-node:nth-child(3), .lesson-node:nth-child(5) { transform: translateX(-18px); }
+      .lesson-node:nth-child(3):hover, .lesson-node:nth-child(5):hover { transform: translate(-18px, -2px); }
+      .practice-grid { gap: 9px; }
+      .practice-card { padding: 13px; min-height: 116px; }
+      .word-list { grid-template-columns: 1fr; }
+      .profile-stats { gap: 7px; }
+      .profile-stat { padding: 12px; }
+      .profile-stat strong { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div>
+        <div class="brand"><div class="brand-mark"><svg viewBox="0 0 80 80" role="img" aria-label="Crested crane"><ellipse cx="38" cy="58" rx="22" ry="13" fill="#72857a"/><path d="M47 58c-4-10-9-17-7-27l9-3c-1 13 10 20 9 31z" fill="#283d30"/><circle cx="45" cy="25" r="13" fill="#687c70"/><path d="M37 15 31 5m10 9-2-12m7 12 3-11m2 14 8-9m-4 12 11-5" stroke="#f4ce47" stroke-width="3" stroke-linecap="round"/><path d="M49 22c8-5 12 1 11 7-1 5-6 7-10 4z" fill="#f3f0de"/><circle cx="58" cy="28" r="2.5" fill="#c94c43"/><path d="m57 19 13-4-9 9" fill="#d9a83b"/><path d="M31 68h24m-15-1-3 7m13-7 3 7" stroke="#d1aa47" stroke-width="2.5" stroke-linecap="round"/></svg></div><div><div class="brand-name">CrestLingo</div><span class="brand-url">STUDENT EDITION · 15+</span></div></div>
+        <div class="nav-label">LEARNING</div>
+        <nav class="nav" aria-label="Main navigation">
+          <button class="active" data-tab="learn"><span class="nav-icon">⌂</span> Learn</button>
+          <button data-tab="practice"><span class="nav-icon">◈</span> Practice & tools</button>
+          <button data-tab="league"><span class="nav-icon">♧</span> Weekly league</button>
+          <button data-tab="call"><span class="nav-icon">📹</span> Video room</button>
+          <button data-tab="quests"><span class="nav-icon">✦</span> Progress & rewards</button>
+          <button data-tab="profile"><span class="nav-icon">◎</span> Profile</button>
+        </nav>
+      </div>
+      <div class="side-bottom">
+        <div class="upgrade"><div class="upgrade-top"><span>PARENT / GUARDIAN</span><span>✦</span></div><p>Review optional account and learning-plan settings together.</p><button id="tier-button">Open settings info</button></div>
+        <div class="account"><div class="avatar">AK</div><div><strong>Akello</strong><small>Learning profile</small></div></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="course-select" id="open-courses" aria-label="Change course"><span class="flag" id="course-flag">🇺🇬</span><span><strong id="course-short">Luganda</strong><small>Learning language⌄</small></span><span>⌄</span></button>
+        <div class="stats">
+          <button class="stat fire" title="Daily streak"><span>♨</span><b id="streak-count">14</b></button>
+          <button class="stat gems" title="Gems"><span>💎</span><b id="gem-count">650</b></button>
+          <button class="stat hearts" title="Hearts"><span>♥</span><b id="heart-count">5</b></button>
+          <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button>
+        </div>
+      </header>
+      <div class="content-grid">
+        <div class="primary">
+          <section class="tab-view show" id="view-learn">
+            <div class="welcome"><div class="eyebrow" id="today-date">STUDENT EDITION · 15+</div><h1 id="welcome-title">Build your Luganda, one day at a time.</h1><p>Short lessons for the language you use in real life.</p></div>
+            <div class="unit-card">
+              <div class="unit-info"><div class="pills"><span class="pill">15+ · UNIT 1</span><span class="pill" id="score-pill">XP 28 / 130</span></div><h2 id="unit-title">Everyday conversations</h2><p>Useful greetings, introductions, and phrases for life in Uganda.</p></div>
+              <svg class="unit-mascot" viewBox="0 0 80 80" role="img" aria-label="Crested crane"><ellipse cx="38" cy="58" rx="22" ry="13" fill="#b9c9b6"/><path d="M47 58c-4-10-9-17-7-27l9-3c-1 13 10 20 9 31z" fill="#263e30"/><circle cx="45" cy="25" r="13" fill="#9eafa3"/><path d="M37 15 31 5m10 9-2-12m7 12 3-11m2 14 8-9m-4 12 11-5" stroke="#f4ce47" stroke-width="3" stroke-linecap="round"/><path d="M49 22c8-5 12 1 11 7-1 5-6 7-10 4z" fill="#f3f0de"/><circle cx="58" cy="28" r="2.5" fill="#c94c43"/><path d="m57 19 13-4-9 9" fill="#d9a83b"/><path d="M31 68h24m-15-1-3 7m13-7 3 7" stroke="#edcd58" stroke-width="2.5" stroke-linecap="round"/></svg>
+              <button class="guide-btn" id="guide-button">Guidebook</button>
+            </div>
+            <div class="progress-row"><span>Unit progress</span><span id="lesson-progress-label">1 of 5 lessons</span></div>
+            <div class="progress"><span id="unit-progress" style="width:20%"></span></div>
+            <div class="path-title"><h3>Next lesson</h3><span>5 LESSONS</span></div>
+            <div class="path" id="lesson-path"></div>
+          </section>
+
+          <section class="tab-view" id="view-practice">
+            <h1 class="page-title">Practice & tools</h1><p class="page-subtitle">Use photos, voice, and focused review to build practical vocabulary.</p>
+            <div class="ai-tools">
+              <section class="ai-tool" aria-labelledby="photo-title">
+                <h2 id="photo-title">Photo dictionary</h2>
+                <p>Take or choose a photo of an object to identify it and get its Luganda name.</p>
+                <div class="service-status" id="photo-service-status" role="status">Checking AI service…</div>
+                <label for="photo-input">Choose a photo or take one</label>
+                <input id="photo-input" type="file" accept="image/*" capture="environment">
+                <img id="photo-preview" class="photo-preview" alt="Selected photo preview" hidden>
+                <label class="consent-row"><input id="photo-consent" type="checkbox"><span>I agree to send this photo to OpenAI for analysis. I will not upload faces or private information.</span></label>
+                <button class="primary-btn" id="identify-button" type="button" disabled>Identify object</button>
+                <div class="tool-result" id="photo-result" role="status" aria-live="polite" hidden></div>
+              </section>
+              <section class="ai-tool" aria-labelledby="voice-title">
+                <h2 id="voice-title">Voice translator</h2>
+                <p>Hold to record a short phrase. CrestLingo will transcribe and translate it.</p>
+                <div class="service-status" id="voice-service-status" role="status">Checking AI service…</div>
+                <label for="translate-direction">Translation direction</label>
+                <select id="translate-direction"><option value="en-lg">English → Luganda</option><option value="lg-en">Luganda → English</option></select>
+                <label class="consent-row"><input id="voice-consent" type="checkbox"><span>I agree to send my recording to OpenAI for transcription and translation.</span></label>
+                <button class="hold-button" id="hold-to-record" type="button" disabled>Hold to record</button>
+                <div class="call-hint" id="voice-message" role="status">Keep holding while you speak; release to translate. Maximum 15 seconds.</div>
+                <label for="voice-text">Or type a phrase</label>
+                <textarea id="voice-text" placeholder="Type English or Luganda here"></textarea>
+                <button class="primary-btn" id="translate-text" type="button" disabled>Translate text</button>
+                <div class="tool-result" id="voice-result" role="status" aria-live="polite" hidden></div>
+              </section>
+            </div>
+            <div class="practice-grid">
+              <button class="practice-card" data-practice="mistakes"><span class="emoji">↻</span><strong>Review missed words</strong><small>Strengthen the phrases that need another look</small></button>
+              <button class="practice-card" data-practice="speaking"><span class="emoji">◉</span><strong>Speaking practice</strong><small>Build confidence with pronunciation</small></button>
+              <button class="practice-card" data-practice="listening"><span class="emoji">◖</span><strong>Listening practice</strong><small>Train your ear to catch new words</small></button>
+              <button class="practice-card" data-practice="weak"><span class="emoji">◎</span><strong>Vocabulary review</strong><small>Revisit words from recent lessons</small></button>
+            </div>
+            <div class="dictionary"><div class="dictionary-head"><h3>Your wordbook</h3><input id="word-search" type="search" placeholder="Search words..."></div><div class="word-list" id="word-list"></div></div>
+          </section>
+
+          <section class="tab-view" id="view-call">
+            <h1 class="page-title">Video room</h1>
+            <p class="page-subtitle">Practice conversation with a classmate in a private room.</p>
+            <div class="call-note"><span>🛡️</span><div>Only use a room code shared by your teacher or parent. Keep it private. This app does not record your camera preview.</div></div>
+            <div class="call-layout" id="call-setup">
+              <form class="call-card" id="call-form">
+                <h2>Join a class session</h2>
+                <p>Ask your teacher or parent for your class room code.</p>
+                <label class="call-label" for="call-room-code">Private room code</label>
+                <input class="call-code" id="call-room-code" name="roomCode" autocomplete="off" maxlength="20" pattern="[A-Za-z0-9-]{4,20}" placeholder="e.g. CRANE-24" required>
+                <button class="primary-btn" type="submit">Check my camera</button>
+                <div class="call-hint" id="call-message" role="status">Your camera turns on only when you choose to start.</div>
+              </form>
+              <div class="call-card">
+                <h2>Stay safe on camera</h2>
+                <p>Keep these guidelines in mind during every session.</p>
+                <ul class="call-rules">
+                  <li><span>✓</span><span>Have a parent or teacher nearby.</span></li>
+                  <li><span>🔐</span><span>Join only rooms your grown-up approved.</span></li>
+                  <li><span>🙅</span><span>Don't share your address, school, or other private details.</span></li>
+                  <li><span>👋</span><span>If anything feels uncomfortable, leave and tell your grown-up.</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="call-stage" id="call-stage" hidden>
+              <div class="call-stage-head"><div><h2>Practice room</h2><div class="call-room-label" id="call-room-label">Private class room</div></div><span aria-hidden="true">CRANE</span></div>
+              <div class="video-grid">
+                <div class="video-tile remote" id="remote-tile"><video id="remote-video" autoplay playsinline></video><div class="video-overlay"><span class="big-emoji">🧑🏽‍🤝‍🧑🏾</span><strong>Classmate video</strong><small>A secure classmate calling service needs to be connected before someone else's video can appear.</small></div><span class="video-tag">Classmate</span></div>
+                <div class="video-tile local" id="local-tile"><video id="local-video" autoplay muted playsinline></video><div class="video-overlay"><span class="big-emoji">🪞</span><strong>Your camera preview</strong><small>Only you can see this preview right now.</small></div><span class="video-tag">You</span></div>
+              </div>
+              <div class="call-status" id="call-status" role="status" aria-live="polite"></div>
+              <div class="call-controls"><button id="mic-toggle" type="button" aria-pressed="false">🎙️ Mute microphone</button><button id="camera-toggle" type="button" aria-pressed="false">📷 Turn camera off</button><button class="end-call" id="leave-call" type="button">Leave room</button></div>
+            </div>
+          </section>
+
+          <section class="tab-view" id="view-league">
+            <h1 class="page-title">Weekly league</h1><p class="page-subtitle">Track your progress alongside other learners.</p>
+            <div class="league-banner"><span>Our weekly learning team</span><h2>We learn better together! 🌟</h2><p>Every lesson adds a little more learning power to the team.</p></div>
+            <div class="leaderboard" id="leaderboard"></div>
+          </section>
+
+          <section class="tab-view" id="view-quests">
+            <h1 class="page-title">Progress & rewards</h1><p class="page-subtitle">Review your goals and learning milestones.</p>
+            <div class="quest-banner"><span class="pill">MONTHLY GOAL · 780 / 1,000 XP</span><h2>Crested Crane milestone</h2><p>Complete lessons and learning goals to earn your badge.</p><div class="progress"><span style="width:78%;background:#ffcf56"></span></div><br><button id="claim-chest">Claim today's reward · +25 XP</button></div>
+            <div class="path-title"><h3>Today's quests</h3><span>2 OF 3 COMPLETE</span></div>
+            <div class="quest-row"><div class="goal-icon">📚</div><div style="flex:1"><strong>Finish a lesson</strong><small>Build your daily learning habit</small></div><div class="progress"><span style="width:100%"></span></div><span class="goal-value">1/1</span></div>
+            <div class="quest-row"><div class="goal-icon">✨</div><div style="flex:1"><strong>Earn 20 XP</strong><small>You're making great progress</small></div><div class="progress"><span id="quest-xp-bar" style="width:60%"></span></div><span class="goal-value" id="quest-xp-count">12/20</span></div>
+            <div class="quest-row"><div class="goal-icon">🔤</div><div style="flex:1"><strong>Learn 3 new words</strong><small>Grow your vocabulary</small></div><div class="progress"><span style="width:67%"></span></div><span class="goal-value">2/3</span></div>
+          </section>
+
+          <section class="tab-view" id="view-profile">
+            <h1 class="page-title">Profile</h1><p class="page-subtitle">Your language-learning progress and preferences.</p>
+            <div class="profile-card"><div class="profile-avatar">AK</div><div><h2>Akello</h2><p id="profile-course">Learning Luganda · Welcome aboard!</p></div></div>
+            <div class="profile-stats"><div class="profile-stat"><strong id="profile-streak">14 days</strong><small>My streak</small></div><div class="profile-stat"><strong id="profile-xp">28 XP</strong><small>My XP</small></div><div class="profile-stat"><strong id="profile-lessons">1</strong><small>Lessons done</small></div></div>
+            <div class="dictionary"><h3 style="margin:0 0 8px;font-size:14px">Your language adventure</h3><p style="font-size:13px;color:var(--muted);margin:0">You are learning something new every time you try. Keep being curious—you've got this!</p></div>
+          </section>
+        </div>
+
+        <aside class="side-panel">
+          <div class="side-card"><div class="card-heading">Daily goal <small>1 / 3</small></div><div class="goal-line"><div class="goal-icon">📖</div><div><strong>Complete a lesson</strong><small>Keep the momentum</small><div class="goal-progress"><i id="daily-progress" style="width:40%"></i></div></div></div><div class="goal-line"><div class="goal-icon">⚡</div><div><strong>Earn 20 XP</strong><small>You're doing great</small><div class="goal-progress"><i id="daily-xp-progress" style="width:35%"></i></div></div><span class="goal-value" id="daily-xp-label">7/20</span></div></div>
+          <div class="side-card streak-card"><div class="streak-fire">🔥</div><div><strong><span id="side-streak">14</span> day streak!</strong><p>You're building a brilliant habit.</p></div></div>
+          <div class="side-card word-card"><div class="card-heading">Word of the day <small id="word-course">LUGANDA</small></div><button class="speak" id="word-speak" data-speak="Webale">🔊</button><div class="word" id="word-of-day">Webale</div><div class="meaning" id="word-meaning">Thank you</div></div>
+          <div class="side-card"><div class="card-heading">This week <small>YOUR ACTIVITY</small></div><div style="display:flex;align-items:end;justify-content:space-between;height:58px;padding:0 4px"><i style="height:35%;width:17px;border-radius:5px;background:#aee0b6"></i><i style="height:58%;width:17px;border-radius:5px;background:#aee0b6"></i><i style="height:45%;width:17px;border-radius:5px;background:#aee0b6"></i><i style="height:82%;width:17px;border-radius:5px;background:var(--green)"></i><i style="height:26%;width:17px;border-radius:5px;background:#e8eee8"></i><i style="height:18%;width:17px;border-radius:5px;background:#e8eee8"></i><i style="height:18%;width:17px;border-radius:5px;background:#e8eee8"></i></div><div style="display:flex;justify-content:space-between;color:var(--muted);font-size:8px;margin:6px 0 0"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="active" data-tab="learn"><span>⌂</span>Learn</button><button data-tab="practice"><span>◈</span>Tools</button><button data-tab="league"><span>♧</span>League</button><button data-tab="call"><span>📹</span>Call</button><button data-tab="quests"><span>✦</span>Progress</button><button data-tab="profile"><span>◎</span>Profile</button>
+  </nav>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="quiz-modal"><div class="modal"><div class="modal-head"><small id="quiz-label">LESSON 1 OF 5</small><button class="close-modal" data-close aria-label="Close">×</button></div><div class="quiz-progress"><span id="quiz-progress" style="width:20%"></span></div><div id="quiz-content"></div></div></dialog>
+  <dialog id="course-modal"><div class="modal"><div class="modal-head"><small>CHOOSE YOUR COURSE</small><button class="close-modal" data-close aria-label="Close">×</button></div><h2 style="margin-top:14px">What would you like to learn?</h2><p class="hint">More Ugandan languages coming soon.</p><div class="course-options" id="course-options"></div></div></dialog>
+  <dialog id="info-modal"><div class="modal"><div class="modal-head"><small id="info-eyebrow">GUIDEBOOK</small><button class="close-modal" data-close aria-label="Close">×</button></div><div id="info-content"></div></div></dialog>
+  <script>
+    const courses = {
+      Luganda: { flag: "🇺🇬", family: "Bantu · Central", vocab: [["Oli otya?","How are you?"],["Webale","Thank you"],["Wasuze otya?","Good morning"],["Nze","I am / me"],["Sula bulungi","Good night"],["Mpozzi","Please / excuse me"]] },
+      Lusoga: { flag: "🇺🇬", family: "Bantu · Eastern", vocab: [["Oli otya?","How are you?"],["Weebale","Thank you"],["Ndi bulungi","I am fine"],["Nze","I am / me"],["Mirembe","Peace / hello"],["Kale","Okay"]] },
+      Runyankole: { flag: "🇺🇬", family: "Bantu · Western", vocab: [["Agandi?","How are you?"],["Webare","Thank you"],["Ninkusiima","I appreciate you"],["Ndyaho","I am here"],["Oraire ota?","Good morning"],["Buzima","Truly"]] }
+    };
+    const lessons = [
+      { icon: "👋", title: "Say hello", detail: "Greetings & first words", prompt: "How do you say “How are you?” in", choices: ["Oli otya?", "Webale", "Sula bulungi"], answer: "Oli otya?" },
+      { icon: "🙏", title: "Show your thanks", detail: "Polite words matter", prompt: "What does “Webale” mean?", choices: ["Good morning", "Thank you", "How are you?"], answer: "Thank you" },
+      { icon: "☀️", title: "Good morning!", detail: "Start the day kindly", prompt: "Which phrase means “Good morning”?", choices: ["Wasuze otya?", "Mpozzi", "Nze"], answer: "Wasuze otya?" },
+      { icon: "🧑🏽‍🤝‍🧑🏾", title: "Meet someone new", detail: "Introduce yourself", prompt: "Which word means “I am / me”?", choices: ["Nze", "Webale", "Mpozzi"], answer: "Nze" },
+      { icon: "🌙", title: "Wind down", detail: "End your day warmly", prompt: "How do you say “Good night”?", choices: ["Sula bulungi", "Oli otya?", "Wasuze otya?"], answer: "Sula bulungi" }
+    ];
+    const state = Object.assign({ course: "Luganda", xp: 28, gems: 650, hearts: 5, streak: 14, completed: 1, tier: 0, claimed: false, dark: false }, JSON.parse(localStorage.getItem("crestlingo-state") || "{}"));
+    let activeLesson = 0, chosenAnswer = "", checked = false, toastTimer, localCallStream = null;
+    const $ = (s, root=document) => root.querySelector(s);
+    const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+    function save() { localStorage.setItem("crestlingo-state", JSON.stringify(state)); }
+    function toast(message) { const el=$("#toast"); el.textContent=message; el.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove("show"),2300); }
+    function updateStats() {
+      $("#course-short").textContent=state.course; $("#course-flag").textContent=courses[state.course].flag;
+      $("#welcome-title").textContent=`Build your ${state.course}, one day at a time.`;
+      const [word,meaning]=courses[state.course].vocab[1];
+      $("#word-course").textContent=state.course.toUpperCase();
+      $("#word-speak").dataset.speak=word;
+      $("#word-of-day").textContent=word;
+      $("#word-meaning").textContent=meaning;
+      $("#streak-count").textContent=state.streak; $("#side-streak").textContent=state.streak;
+      $("#gem-count").textContent=state.gems; $("#heart-count").textContent=state.hearts;
+      $("#score-pill").textContent=`XP ${state.xp} / 130`;
+      $("#lesson-progress-label").textContent=`${state.completed} of 5 lessons`;
+      $("#unit-progress").style.width=`${Math.min(100,state.completed*20)}%`;
+      $("#profile-xp").textContent=`${state.xp} XP`; $("#profile-lessons").textContent=state.completed;
+      $("#profile-streak").textContent=`${state.streak} days`;
+      $("#profile-course").textContent=`Learning ${state.course} · Welcome aboard!`;
+      $("#daily-xp-label").textContent=`${Math.min(20,state.xp-21)}/20`;
+      $("#daily-xp-progress").style.width=`${Math.max(0,Math.min(100,(state.xp-21)*5))}%`;
+      $("#quest-xp-count").textContent=`${Math.min(20,state.xp-16)}/20`;
+      $("#quest-xp-bar").style.width=`${Math.max(0,Math.min(100,(state.xp-16)*5))}%`;
+      document.body.classList.toggle("dark",state.dark);
+      $("#theme-toggle").textContent=state.dark?"☀":"☾";
+    }
+    function renderPath() {
+      $("#lesson-path").innerHTML=lessons.map((lesson,i)=>{
+        const done=i<state.completed, current=i===state.completed;
+        return `<button class="lesson-node" data-lesson="${i}" ${i>state.completed?"disabled":""}><span class="node-icon" style="${done?"background:#e8f7eb":current?"background:#fff3d4":"background:#f1f3f1"}">${done?"✓":lesson.icon}</span><span class="node-copy"><strong>${lesson.title}</strong><small>${lesson.detail}</small></span><span class="node-status">${done?"GREAT!":current?"PLAY":"🔒"}</span></button>`;
+      }).join("");
+      $$(".lesson-node").forEach(button=>button.addEventListener("click",()=>startLesson(Number(button.dataset.lesson))));
+    }
+    function renderWords(filter="") {
+      const words=courses[state.course].vocab.filter(item=>item.join(" ").toLowerCase().includes(filter.toLowerCase()));
+      $("#word-list").innerHTML=words.map(([word,meaning])=>`<div class="word-item"><div><strong>${word}</strong><small>${meaning}</small></div><button data-speak="${word}" aria-label="Hear ${word}">🔊</button></div>`).join("")||'<p style="color:var(--muted);font-size:11px">No words found. Try another search.</p>';
+      $$("[data-speak]").forEach(b=>b.onclick=()=>speak(b.dataset.speak));
+    }
+    function renderLeaderboard() {
+      const people=[["1","🦁","Nabirye","420 XP"],["2","🐆","Kato","365 XP"],["3","🦜","Amina","310 XP"],["4","🦒","You",""+state.xp+" XP"],["5","🐘","Mirembe","180 XP"],["6","🦓","Okello","145 XP"]];
+      $("#leaderboard").innerHTML=people.map(([rank,face,name,xp])=>`<div class="leader-row"><span class="rank">${rank}</span><span class="leader-avatar">${face}</span><strong>${name}${name==="You"?' <small style="color:var(--green-dark)">· YOU</small>':""}</strong><small>${xp}</small></div>`).join("");
+    }
+    function switchTab(tab) {
+      $$(".tab-view").forEach(view=>view.classList.toggle("show",view.id===`view-${tab}`));
+      $$("[data-tab]").forEach(button=>button.classList.toggle("active",button.dataset.tab===tab));
+      if(tab==="practice")renderWords($("#word-search").value);
+      if(tab==="league")renderLeaderboard();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function startLesson(index) {
+      if(index>state.completed){toast("Finish the lesson before this one to unlock it.");return;}
+      activeLesson=index; chosenAnswer=""; checked=false; renderQuiz(); $("#quiz-modal").showModal();
+    }
+    function currentAnswer() { return courses[state.course].vocab[activeLesson%courses[state.course].vocab.length][1]; }
+    function renderQuiz() {
+      const vocab=courses[state.course].vocab;
+      const [phrase,meaning]=vocab[activeLesson%vocab.length];
+      const choices=[meaning,...vocab.map(item=>item[1]).filter(item=>item!==meaning)].slice(0,3);
+      $("#quiz-label").textContent=`LESSON ${activeLesson+1} OF 5`;
+      $("#quiz-progress").style.width=`${(activeLesson+1)*20}%`;
+      $("#quiz-content").innerHTML=`<h2>What does “${phrase}” mean?</h2><p class="hint">Choose the best answer in English.</p><div class="answers">${choices.map(option=>`<button class="answer ${chosenAnswer===option?"selected":""} ${checked&&option===meaning?"correct":checked&&chosenAnswer===option?"wrong":""}" data-answer="${option}">${option}</button>`).join("")}</div><div class="modal-footer"><span class="feedback" id="quiz-feedback">${checked?(chosenAnswer===meaning?"Lovely work — that's right!":"Not quite — the answer is "+meaning):""}</span><button class="primary-btn" id="quiz-action" ${!chosenAnswer?"disabled":""}>${checked?(chosenAnswer===meaning?(activeLesson===4?"Finish":"Continue"):"Try again"):"Check answer"}</button></div>`;
+      $$(".answer").forEach(btn=>btn.onclick=()=>{if(!checked){chosenAnswer=btn.dataset.answer;renderQuiz();}});
+      $("#quiz-action").onclick=quizAction;
+    }
+    function quizAction() {
+      if(!checked) { checked=true; if(chosenAnswer===currentAnswer()){state.xp+=10;state.gems+=2;save();updateStats();} renderQuiz();return; }
+      if(chosenAnswer!==currentAnswer()) { checked=false;chosenAnswer="";renderQuiz();return; }
+      state.completed=Math.max(state.completed,activeLesson+1);
+      save(); updateStats(); renderPath();
+      if(activeLesson>=4){$("#quiz-modal").close();toast("Unit complete! You earned 10 XP. 🎉");return;}
+      activeLesson++; chosenAnswer=""; checked=false; renderQuiz();
+    }
+    function openCourses() {
+      $("#course-options").innerHTML=Object.entries(courses).map(([name,data])=>`<button class="course-option" data-course="${name}">${data.flag} &nbsp; ${name}<small>${data.family} · Beginner course</small></button>`).join("");
+      $$("[data-course]").forEach(button=>button.onclick=()=>{state.course=button.dataset.course;save();updateStats();renderWords($("#word-search")?.value||"");$("#course-modal").close();toast(`Your ${state.course} course is ready!`);});
+      $("#course-modal").showModal();
+    }
+    function speak(text) {
+      if("speechSynthesis" in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(text));}
+      else toast(text);
+    }
+    function showInfo(title,html) { $("#info-eyebrow").textContent=title;$("#info-content").innerHTML=html;$("#info-modal").showModal(); }
+    let selectedPhoto=null, voiceStream=null, voiceRecorder=null, voiceChunks=[], voiceHoldActive=false, voiceLimitTimer=null, aiConfigured=false;
+    async function checkAiService() {
+      const statuses=[$("#photo-service-status"),$("#voice-service-status")];
+      if(location.hostname.endsWith(".github.io")) {
+        const message="Public static preview · AI tools need a secure backend and API key.";
+        statuses.forEach(status=>{status.textContent=message;status.classList.add("unavailable");});
+        updatePhotoButton();$("#translate-text").disabled=true;$("#hold-to-record").disabled=true;
+        return;
+      }
+      try {
+        const response=await fetch("/api/health");
+        const data=await response.json();
+        aiConfigured=Boolean(data.configured);
+        const message=data.configured?"AI tools ready · media is sent to OpenAI only after consent.":"AI service needs an OpenAI API key. Start the CrestLingo server to enable these tools.";
+        statuses.forEach(status=>{status.textContent=message;status.classList.toggle("ready",data.configured);status.classList.toggle("unavailable",!data.configured);});
+      } catch {
+        aiConfigured=false;
+        statuses.forEach(status=>{status.textContent="AI service unavailable. Start CrestLingo with the configured server to use these tools.";status.classList.add("unavailable");});
+      }
+      updatePhotoButton();
+      $("#translate-text").disabled=!aiConfigured;
+      $("#hold-to-record").disabled=!aiConfigured;
+    }
+    async function postAi(path,payload) {
+      const response=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      const result=await response.json().catch(()=>({error:"The service returned an unreadable response."}));
+      if(!response.ok)throw new Error(result.error||`Request failed (${response.status}).`);
+      return result;
+    }
+    function updatePhotoButton() { $("#identify-button").disabled=!aiConfigured||!selectedPhoto||!$("#photo-consent").checked; }
+    function fileAsDataUrl(file) {
+      return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("Could not read the selected image."));reader.readAsDataURL(file);});
+    }
+    async function preparePhoto(file) {
+      if(!window.createImageBitmap)return fileAsDataUrl(file);
+      const bitmap=await createImageBitmap(file);
+      const scale=Math.min(1,1024/Math.max(bitmap.width,bitmap.height));
+      const canvas=document.createElement("canvas");
+      canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+      canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.82));
+      if(!blob)throw new Error("Could not prepare the image. Try another photo.");
+      return fileAsDataUrl(blob);
+    }
+    function showPhotoResult(title,details,error=false) {
+      const result=$("#photo-result");result.replaceChildren();
+      const heading=document.createElement("strong");heading.textContent=title;result.append(heading);
+      const detail=document.createElement("span");detail.textContent=details;result.append(detail);
+      result.hidden=false;result.classList.toggle("error",error);
+    }
+    async function identifyPhoto() {
+      const button=$("#identify-button"),file=selectedPhoto;
+      if(!aiConfigured){showPhotoResult("AI service unavailable","Configure the server before sending a photo.",true);return;}
+      if(!file||!$("#photo-consent").checked)return;
+      button.disabled=true;button.textContent="Identifying…";showPhotoResult("Working…","The photo will be sent securely for object recognition.");
+      try {
+        const image=await preparePhoto(file);
+        const result=await postAi("/api/identify",{image});
+        if(result.isPerson)throw new Error("This tool identifies objects, not people. Choose a photo without a person or face.");
+        showPhotoResult(`${result.object} · ${result.luganda}`,`English: ${result.object} | Luganda: ${result.luganda}${result.pronunciation?` | Pronunciation: ${result.pronunciation}`:""}${result.confidence?` | Confidence: ${result.confidence}`:""}${result.note?` | ${result.note}`:""} · AI translations may need checking with a fluent speaker.`);
+      } catch(error) {
+        showPhotoResult("Could not identify this photo",error.message,true);
+      } finally {
+        button.textContent="Identify object";$("#photo-consent").checked=false;updatePhotoButton();
+      }
+    }
+    function showVoiceResult(transcript,translation,error=false) {
+      const result=$("#voice-result");result.replaceChildren();
+      if(error){result.textContent=translation;result.classList.add("error");result.hidden=false;return;}
+      const translated=document.createElement("strong");translated.textContent=translation;result.append(translated);
+      const source=document.createElement("span");source.className="transcript";source.textContent=`Heard: ${transcript}`;result.append(source);
+      result.classList.remove("error");result.hidden=false;
+    }
+    async function translateText() {
+      const text=$("#voice-text").value.trim(),direction=$("#translate-direction").value,message=$("#voice-message");
+      if(!aiConfigured){message.textContent="Configure the AI service before translating.";return;}
+      if(!$("#voice-consent").checked){message.textContent="Select the consent box before sending text to the AI service.";return;}
+      if(!text){message.textContent="Type a phrase first, or hold the button to record.";return;}
+      message.textContent="Translating…";
+      try {
+        const result=await postAi("/api/translate",{text,direction});
+        showVoiceResult(text,result.translation);message.textContent="Translation complete.";
+      } catch(error) { showVoiceResult("",error.message,true);message.textContent="Translation failed."; }
+    }
+    function arrayBufferToBase64(buffer) {
+      const bytes=new Uint8Array(buffer);let binary="";
+      for(let offset=0;offset<bytes.length;offset+=0x8000)binary+=String.fromCharCode(...bytes.subarray(offset,offset+0x8000));
+      return btoa(binary);
+    }
+    async function transcribeAndTranslate(blob) {
+      if(!blob.size){$("#voice-message").textContent="No audio was captured. Hold the button while you speak.";return;}
+      if(blob.size>8*1024*1024){$("#voice-message").textContent="That recording is too large. Try a shorter phrase.";return;}
+      $("#voice-message").textContent="Transcribing and translating…";
+      try {
+        const encoded=await blob.arrayBuffer();
+        const audio=arrayBufferToBase64(encoded);
+        const result=await postAi("/api/translate-speech",{audio,mimeType:blob.type||"audio/webm",direction:$("#translate-direction").value});
+        showVoiceResult(result.transcript,result.translation);$("#voice-message").textContent="Translation complete.";
+      } catch(error) { showVoiceResult("",error.message,true);$("#voice-message").textContent="Translation failed."; }
+    }
+    async function beginVoiceCapture(event) {
+      if(event.type==="keydown"&&(event.repeat||![" ","Enter"].includes(event.key)))return;
+      event.preventDefault();
+      if(!aiConfigured){$("#voice-message").textContent="Configure the AI service before recording.";return;}
+      if(!$("#voice-consent").checked){$("#voice-message").textContent="Select the consent box before recording and sending audio.";return;}
+      if(voiceHoldActive)return;
+      voiceHoldActive=true;
+      const button=$("#hold-to-record");
+      try {
+        if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw new Error("Audio recording is not supported in this browser. Try a recent version of Chrome, Edge, or Firefox.");
+        voiceStream=await navigator.mediaDevices.getUserMedia({audio:true});
+        if(!voiceHoldActive){voiceStream.getTracks().forEach(track=>track.stop());voiceStream=null;return;}
+        const mimeType=MediaRecorder.isTypeSupported("audio/webm;codecs=opus")?"audio/webm;codecs=opus":"";
+        voiceRecorder=new MediaRecorder(voiceStream,mimeType?{mimeType}:undefined);voiceChunks=[];
+        voiceRecorder.ondataavailable=event=>{if(event.data.size)voiceChunks.push(event.data);};
+        voiceRecorder.onstop=()=>{
+          const blob=new Blob(voiceChunks,{type:voiceRecorder?.mimeType||mimeType||"audio/webm"});
+          if(voiceStream)voiceStream.getTracks().forEach(track=>track.stop());
+          voiceStream=null;voiceRecorder=null;voiceChunks=[];
+          button.classList.remove("recording");button.textContent="Hold to record";
+          transcribeAndTranslate(blob);
+        };
+        voiceRecorder.start();button.classList.add("recording");button.textContent="Recording · release to translate";
+        voiceLimitTimer=setTimeout(endVoiceCapture,15000);
+      } catch(error) {
+        voiceHoldActive=false;
+        if(voiceStream)voiceStream.getTracks().forEach(track=>track.stop());
+        voiceStream=null;button.classList.remove("recording");button.textContent="Hold to record";
+        $("#voice-message").textContent=error.name==="NotAllowedError"?"Microphone permission was not allowed. Check your browser settings.":error.message;
+      }
+    }
+    function endVoiceCapture() {
+      voiceHoldActive=false;clearTimeout(voiceLimitTimer);
+      if(voiceRecorder&&voiceRecorder.state!=="inactive")voiceRecorder.stop();
+    }
+    async function startCameraPreview(event) {
+      event.preventDefault();
+      const code=$("#call-room-code").value.trim();
+      const message=$("#call-message");
+      if(!/^[a-z0-9-]{4,20}$/i.test(code)){message.textContent="Enter the room code your teacher or parent gave you.";return;}
+      if(!navigator.mediaDevices?.getUserMedia){message.textContent="Camera access needs a secure connection. Ask your grown-up or teacher for help.";return;}
+      const submit=$("#call-form button[type=submit]");
+      submit.disabled=true;
+      message.textContent="Asking your device to turn on the camera…";
+      try {
+        localCallStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:true});
+        $("#local-video").srcObject=localCallStream;
+        $("#local-tile").classList.add("has-video");
+        $("#call-setup").hidden=true;
+        $("#call-stage").hidden=false;
+        $("#call-room-label").textContent="Private room · code stays on this device";
+        $("#call-status").textContent="This is a live preview from your camera on this device only. Remote classmate video is not connected yet; a grown-up or teacher needs to set up a secure classroom calling service.";
+      } catch(error) {
+        const denied=error.name==="NotAllowedError"||error.name==="PermissionDeniedError";
+        message.textContent=denied?"Camera or microphone permission was not allowed. Ask a grown-up to help check the device settings.":"Couldn't start the camera or microphone. Check that they are connected, then ask a grown-up for help.";
+      } finally {
+        submit.disabled=false;
+      }
+    }
+    function leaveCall() {
+      if(localCallStream){localCallStream.getTracks().forEach(track=>track.stop());localCallStream=null;}
+      $("#local-video").srcObject=null;
+      $("#local-tile").classList.remove("has-video");
+      $("#call-stage").hidden=true;
+      $("#call-setup").hidden=false;
+      $("#call-message").textContent="Your camera turns on only when you choose to start.";
+      $("#call-form").reset();
+      $("#mic-toggle").textContent="🎙️ Mute microphone";
+      $("#camera-toggle").textContent="📷 Turn camera off";
+      $("#mic-toggle").setAttribute("aria-pressed","false");
+      $("#camera-toggle").setAttribute("aria-pressed","false");
+    }
+    function init() {
+      $("#today-date").textContent=`STUDENT EDITION · 15+ · ${new Intl.DateTimeFormat(undefined,{weekday:"long",month:"long",day:"numeric"}).format(new Date())}`;
+      updateStats();renderPath();renderWords();renderLeaderboard();
+      $$("[data-tab]").forEach(button=>button.onclick=()=>switchTab(button.dataset.tab));
+      $("#open-courses").onclick=openCourses;
+      $("#theme-toggle").onclick=()=>{state.dark=!state.dark;save();updateStats();};
+      $("#word-search").oninput=event=>renderWords(event.target.value);
+      $("#tier-button").onclick=()=>showInfo("GROWN-UP CORNER",`<h2 style="margin-top:16px">Learning plans</h2><p class="hint">Ask a parent or trusted grown-up to explore extra learning features with you. You can keep learning and having fun right here!</p>`);
+      $("#claim-chest").onclick=()=>{if(state.claimed){toast("You opened today's treasure chest already. Come back tomorrow!");return;}state.claimed=true;state.xp+=25;state.gems+=10;save();updateStats();toast("Treasure found! +25 XP and 10 gems 🎁");};
+      $("#guide-button").onclick=()=>showInfo("YOUR STORYBOOK",`<h2 style="margin-top:16px">Hello, Kampala!</h2><p class="hint">A friendly greeting is a lovely way to begin. “Oli otya?” is one way to ask “How are you?” in Luganda. Try it with someone you know!</p><div class="word-item"><div><strong>Oli otya?</strong><small>How are you?</small></div><button data-speak="Oli otya">🔊</button></div><div class="word-item" style="margin-top:8px"><div><strong>Webale</strong><small>Thank you</small></div><button data-speak="Webale">🔊</button></div>`);
+      $$(".practice-card").forEach(card=>card.onclick=()=>{const lessonIndex=state.completed<lessons.length?state.completed:0;startLesson(lessonIndex);});
+      $("#call-form").addEventListener("submit",startCameraPreview);
+      $("#leave-call").onclick=leaveCall;
+      $("#mic-toggle").onclick=()=>{
+        if(!localCallStream)return;
+        const tracks=localCallStream.getAudioTracks();
+        if(!tracks.length){toast("No microphone was found. Ask a grown-up to check your device.");return;}
+        const enabled=!tracks[0].enabled;
+        tracks.forEach(track=>track.enabled=enabled);
+        $("#mic-toggle").textContent=enabled?"🎙️ Mute microphone":"🔇 Turn microphone on";
+        $("#mic-toggle").setAttribute("aria-pressed",String(!enabled));
+      };
+      $("#camera-toggle").onclick=()=>{
+        if(!localCallStream)return;
+        const tracks=localCallStream.getVideoTracks();
+        if(!tracks.length){toast("No camera was found. Ask a grown-up to check your device.");return;}
+        const enabled=!tracks[0].enabled;
+        tracks.forEach(track=>track.enabled=enabled);
+        $("#camera-toggle").textContent=enabled?"📷 Turn camera off":"📷 Turn camera on";
+        $("#camera-toggle").setAttribute("aria-pressed",String(!enabled));
+        $("#local-tile").classList.toggle("has-video",enabled);
+      };
+      window.addEventListener("beforeunload",()=>{if(localCallStream)localCallStream.getTracks().forEach(track=>track.stop());});
+      $("#photo-input").addEventListener("change",event=>{
+        selectedPhoto=event.target.files?.[0]||null;
+        const preview=$("#photo-preview");
+        if(preview.dataset.objectUrl)URL.revokeObjectURL(preview.dataset.objectUrl);
+        if(selectedPhoto&&selectedPhoto.size>20*1024*1024){selectedPhoto=null;event.target.value="";showPhotoResult("Photo is too large","Choose an image smaller than 20 MB.",true);}
+        if(selectedPhoto){preview.src=URL.createObjectURL(selectedPhoto);preview.dataset.objectUrl=preview.src;preview.hidden=false;$("#photo-result").hidden=true;}
+        else {preview.removeAttribute("src");preview.hidden=true;}
+        updatePhotoButton();
+      });
+      $("#photo-consent").addEventListener("change",updatePhotoButton);
+      $("#identify-button").onclick=identifyPhoto;
+      $("#translate-text").onclick=translateText;
+      const holdButton=$("#hold-to-record");
+      holdButton.addEventListener("pointerdown",event=>{try{holdButton.setPointerCapture(event.pointerId);}catch{}beginVoiceCapture(event);});
+      holdButton.addEventListener("pointerup",endVoiceCapture);
+      holdButton.addEventListener("pointercancel",endVoiceCapture);
+      holdButton.addEventListener("lostpointercapture",endVoiceCapture);
+      holdButton.addEventListener("keydown",beginVoiceCapture);
+      holdButton.addEventListener("keyup",event=>{if([" ","Enter"].includes(event.key))endVoiceCapture();});
+      checkAiService();
+      $$("[data-close]").forEach(button=>button.onclick=()=>button.closest("dialog").close());
+      $$("dialog").forEach(dialog=>dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();}));
+      $$("[data-speak]").forEach(button=>button.onclick=()=>speak(button.dataset.speak));
+      renderWords();
+    }
+    init();
+  </script>
+</body>
+</html>
